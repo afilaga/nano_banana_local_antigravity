@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+generated_images/
+.DS_Store
+*.pyc
+.env

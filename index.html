@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana Local 🍌 | CYBERPUNK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050510;
+            --card-bg: rgba(15, 15, 25, 0.85);
+            --text-color: #E0E0FF;
+            --text-muted: #8B8BFF;
+            --accent-cyan: #00FFFF;
+            --accent-magenta: #FF00FF;
+            --accent-banana: #ffd43b; 
+            --border-color: #7B61FF;
+            --input-bg: rgba(5, 5, 16, 0.9);
+            
+            --glow-cyan: 0 0 10px rgba(0, 255, 255, 0.4), 0 0 20px rgba(0, 255, 255, 0.2);
+            --glow-magenta: 0 0 10px rgba(255, 0, 255, 0.4), 0 0 20px rgba(255, 0, 255, 0.2);
+            --glow-banana: 0 0 10px rgba(255, 212, 59, 0.4);
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(123, 97, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(123, 97, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(123, 97, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Cyberpunk corner accent */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, transparent 50%, var(--accent-magenta) 50%);
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            color: var(--accent-banana);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            text-shadow: var(--glow-banana);
+            border-bottom: 1px solid rgba(255, 212, 59, 0.3);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        
+        h1 span.sys-text {
+            color: var(--accent-cyan);
+            font-size: 0.8rem;
+            font-family: 'Space Mono', monospace;
+            text-shadow: none;
+            margin-left: auto;
+            border: 1px solid var(--accent-cyan);
+            padding: 2px 8px;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        textarea, select, input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 14px;
+            border-radius: 2px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        textarea:focus, select:focus, input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+            background-color: rgba(0, 255, 255, 0.05);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.5;
+        }
+
+        button {
+            background-color: transparent;
+            color: var(--accent-cyan);
+            border: 2px solid var(--accent-cyan);
+            padding: 14px 24px;
+            border-radius: 2px;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+        }
+
+        button:hover {
+            background-color: var(--accent-cyan);
+            color: var(--bg-color);
+            box-shadow: var(--glow-cyan);
+        }
+
+        button:active {
+            transform: translateY(2px);
+        }
+
+        button:disabled {
+            border-color: #555;
+            color: #555;
+            background-color: transparent;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .preview-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            background-color: var(--input-bg);
+            border-radius: 2px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+        
+        /* Scanline effect for preview area */
+        .preview-area::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .preview-area img {
+            max-width: 100%;
+            max-height: 100%;
+            display: none;
+            position: relative;
+            z-index: 3;
+            border: 1px solid var(--accent-cyan);
+        }
+
+        .preview-placeholder {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 0.9rem;
+            z-index: 3;
+            animation: pulse 2s infinite;
+        }
+
+        .loader {
+            border: 3px solid rgba(0, 255, 255, 0.1);
+            border-top: 3px solid var(--accent-cyan);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            display: none;
+            position: absolute;
+            z-index: 3;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .download-btn {
+            border-color: var(--accent-magenta);
+            color: var(--accent-magenta);
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .download-btn:hover {
+            background-color: var(--accent-magenta);
+            color: var(--bg-color);
+            box-shadow: var(--glow-magenta);
+        }
+
+        .status-log {
+            margin-top: 1.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            white-space: pre-wrap;
+            background: #000;
+            padding: 15px;
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 0 2px 2px 0;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .status-log::before {
+            content: ">_ SYSTEM LOG";
+            display: block;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-size: 0.7rem;
+            border-bottom: 1px dashed var(--text-muted);
+            padding-bottom: 4px;
+        }
+
+        .drop-zone {
+            border: 1px dashed var(--border-color);
+            border-radius: 2px;
+            padding: 20px;
+            text-align: center;
+            background-color: rgba(123, 97, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--accent-magenta);
+            background-color: rgba(255, 0, 255, 0.05);
+            box-shadow: inset 0 0 15px rgba(255, 0, 255, 0.1);
+        }
+
+        .drop-zone p {
+            margin: 0;
+            color: var(--text-muted);
+            pointer-events: none;
+            font-size: 0.85rem;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Controls -->
+        <div class="card">
+            <h1>🍌 Nano Banana <span class="sys-text">SYS.LOCAL</span></h1>
+            
+            <div class="form-group">
+                <label>Input Image (Optional - for Variations)</label>
+                <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()">
+                    <p id="dropText">Drag & Drop image here or Click to Upload</p>
+                    <img id="inputPreview" style="display:none; max-height: 200px; border-radius: 8px;">
+                    <button id="clearInputBtn" style="display:none; margin-top: 10px; width: auto; padding: 5px 10px; font-size: 0.8rem; background-color: #fa5252;" onclick="clearInput(event)">Remove</button>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="prompt">Prompt (Positive)</label>
+                <textarea id="prompt" placeholder="Describe your image... e.g., Futuristic city with neon lights, 8k, detailed"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="quality">Quality (Model Variant)</label>
+                <select id="quality" onchange="updateModelId()">
+                    <option value="">Standard (Speed)</option>
+                    <option value="-2k">2K (High Detail)</option>
+                    <option value="-4k">4K (Ultra Detail)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="size">Aspect Ratio / Size</label>
+                <select id="size" onchange="updateModelId()">
+                    <!-- Standard (1:1) -->
+                    <option value="1024x1024" data-ratio="-1x1">Square 1:1 (1024x1024)</option>
+                    
+                    <!-- Portrait -->
+                    <option value="1024x1792" data-ratio="-9x16">Mobile 9:16 (1024x1792)</option>
+                    <option value="1024x1365" data-ratio="-3x4">Portrait 3:4 (1024x1365)</option>
+                    <option value="1024x1280">Instagram 4:5 (1024x1280)</option>
+                    
+                    <!-- Landscape -->
+                    <option value="1792x1024" data-ratio="-16x9">Landscape 16:9 (1792x1024)</option>
+                    <option value="1365x1024" data-ratio="-4x3">Classic 4:3 (1365x1024)</option>
+                    <option value="1280x1024">Photo 5:4 (1280x1024)</option>
+                    <option value="2560x1080" data-ratio="-21x9">Ultrawide 21:9 (2560x1080)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="model">Active Model ID</label>
+                <input type="text" id="model" value="gemini-3-pro-image-1x1" readonly style="opacity: 0.7; font-family: monospace;">
+            </div>
+
+            <button id="generateBtn" onclick="generateImage()">Generate Image</button>
+            <div id="statusLog" class="status-log">System Ready.</div>
+        </div>
+
+        <!-- Output -->
+        <div class="card">
+            <div class="preview-area" id="previewContainer">
+                <div class="loader" id="loader"></div>
+                <div class="preview-placeholder" id="placeholder">
+                    Generated image will appear here
+                </div>
+                <img id="resultImage" alt="Generated Output">
+            </div>
+            <button id="downloadBtn" class="download-btn" onclick="downloadImage()">Download PNG</button>
+            <div style="margin-top: 10px; font-size: 0.8rem; color: #5c5f66; text-align: center;">
+                Images are saved to your browser's default <strong>Downloads</strong> folder.
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 40px; font-family: 'Space Mono', monospace; font-size: 0.85rem; color: #7B61FF; width: 100%;">
+        CREATED BY <a href="https://it.filatiev.pro" target="_blank" style="color: #00FFFF; text-decoration: none; border-bottom: 1px dashed #00FFFF; padding-bottom: 2px; transition: all 0.2s ease;">ANDREY FILATIEV</a> // DATA STREAM ACTIVE
+    </div>
+
+    <script>
+        const API_KEY = "sk-antigravity"; // Local dummy key
+        let selectedFile = null;
+
+        // Drag & Drop Logic
+        const dropZone = document.getElementById('dropZone');
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        function handleFileSelect(event) {
+            if (event.target.files.length) {
+                handleFile(event.target.files[0]);
+            }
+        }
+
+        async function handleFile(file) {
+            selectedFile = file;
+            const reader = new FileReader();
+            
+            // UI Update
+            const log = document.getElementById('statusLog');
+            const promptBox = document.getElementById('prompt');
+            const dropText = document.getElementById('dropText');
+            const imgPreview = document.getElementById('inputPreview');
+            const clearBtn = document.getElementById('clearInputBtn');
+
+            reader.onload = async (e) => {
+                const base64Image = e.target.result;
+                
+                // Show Preview
+                imgPreview.src = base64Image;
+                imgPreview.style.display = 'block';
+                dropText.style.display = 'none';
+                clearBtn.style.display = 'inline-block';
+                
+                // --- Magic Prompt Logic ---
+                log.textContent = "[*] Analyzing image to generate prompt...";
+                promptBox.placeholder = "Extracting description...";
+                promptBox.disabled = true;
+
+                try {
+                    const response = await fetch("http://127.0.0.1:8080/v1/chat/completions", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${API_KEY}`
+                        },
+                        body: JSON.stringify({
+                            model: "gemini-2.5-flash", // Fast vision model
+                            messages: [{
+                                role: "user",
+                                content: [
+                                    { type: "text", text: "Describe this image in detail. Focus on visual elements, style, lighting, and composition. Output ONLY the description as a prompt." },
+                                    { type: "image_url", image_url: { url: base64Image } }
+                                ]
+                            }],
+                            max_tokens: 300
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (data.choices && data.choices[0]) {
+                        const description = data.choices[0].message.content;
+                        promptBox.value = description;
+                        log.textContent = "[+] Prompt extracted from image!";
+                    } else {
+                        throw new Error("No description returned");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    log.textContent = `[!] Image Analysis Failed: ${err.message}`;
+                    promptBox.value = ""; // Clear on fail
+                } finally {
+                    promptBox.disabled = false;
+                    promptBox.placeholder = "Describe your image...";
+                    selectedFile = null; // Reset file so Generate uses T2I mode
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearInput(event) {
+            event.stopPropagation();
+            selectedFile = null;
+            document.getElementById('fileInput').value = '';
+            document.getElementById('inputPreview').style.display = 'none';
+            document.getElementById('dropText').style.display = 'block';
+            document.getElementById('clearInputBtn').style.display = 'none';
+            document.getElementById('prompt').value = '';
+        }
+
+        function updateModelId() {
+            const quality = document.getElementById('quality').value;
+            const sizeSelect = document.getElementById('size');
+            const selectedOption = sizeSelect.options[sizeSelect.selectedIndex];
+            const ratio = selectedOption.getAttribute('data-ratio') || "";
+            
+            // Construct ID: gemini-3-pro-image[-quality][-ratio]
+            const baseModel = "gemini-3-pro-image";
+            document.getElementById('model').value = baseModel + quality + ratio;
+        }
+
+        async function generateImage() {
+            const prompt = document.getElementById('prompt').value;
+            const size = document.getElementById('size').value;
+            const model = document.getElementById('model').value;
+            
+            const btn = document.getElementById('generateBtn');
+            const loader = document.getElementById('loader');
+            const placeholder = document.getElementById('placeholder');
+            const img = document.getElementById('resultImage');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const log = document.getElementById('statusLog');
+
+            if (!prompt) {
+                log.textContent = "Error: Please enter a prompt.";
+                return;
+            }
+
+            // UI State: Loading
+            btn.disabled = true;
+            btn.textContent = "Generating...";
+            loader.style.display = 'block';
+            placeholder.style.display = 'none';
+            img.style.display = 'none';
+            downloadBtn.style.display = 'none';
+            
+            try {
+                // Always use T2I Generation (since we converted Image to Prompt)
+                const GENERATIONS_URL = "http://127.0.0.1:8080/v1/images/generations";
+                log.textContent = `[*] Sending request to ${model}...\nSize: ${size}`;
+
+                const response = await fetch(GENERATIONS_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        prompt: prompt,
+                        size: size,
+                        n: 1,
+                        response_format: "b64_json"
+                    })
+                });
+
+                if (!response.ok) {
+                    const contentType = response.headers.get("content-type");
+                    if (contentType && contentType.indexOf("application/json") !== -1) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error?.message || `HTTP Error ${response.status}`);
+                    } else {
+                        const errorText = await response.text();
+                        throw new Error(errorText || `HTTP Error ${response.status}`);
+                    }
+                }
+
+                const data = await response.json();
+                const b64Data = data.data[0].b64_json;
+
+                // UI State: Success
+                img.src = `data:image/png;base64,${b64Data}`;
+                img.style.display = 'block';
+                downloadBtn.style.display = 'block';
+                log.textContent += `\n[+] Success! Generation complete.`;
+                
+            } catch (error) {
+                // UI State: Error
+                placeholder.style.display = 'block';
+                placeholder.textContent = "Generation Failed";
+                log.textContent += `\n[!] Error: ${error.message}`;
+                console.error(error);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Generate Image";
+                loader.style.display = 'none';
+            }
+        }
+
+        function downloadImage() {
+            const img = document.getElementById('resultImage');
+            const prompt = document.getElementById('prompt').value;
+            
+            if (img.src) {
+                const a = document.createElement('a');
+                a.href = img.src;
+                
+                // Sanitize filename from prompt
+                const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+                const safePrompt = prompt.substring(0, 30).replace(/[^a-z0-9]/gi, '_');
+                a.download = `nanobanana_${timestamp}_${safePrompt}.png`;
+                
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+    </script>
+</body>
+</html>
